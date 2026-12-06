@@ -143,4 +143,7 @@ Copyright (c) 2026 Zainab Alawi. All rights reserved. The code is published so i
 
 The family content is not licensed for any reuse, including AI training. See [CONTENT-NOTICE.md](CONTENT-NOTICE.md).
 
-Fonts: DG Faseh (Arabic) and Lora (English, SIL Open Font License).
+## Credits
+
+- **Arabic font: DG Faseh («فصيح»)** by [Hossam El Deen Ahmed](https://harflibrary.com/designers/hossam-el-deen-ahmed), used under its commercial and personal use licence ([Harf Library](https://harflibrary.com/fonts/Faseh)). The font files are not included in this repository.
+- **English font: Lora** by Cyreal, [SIL Open Font License](https://openfontlicense.org).

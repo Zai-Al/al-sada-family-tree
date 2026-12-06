@@ -35,7 +35,7 @@ backups/
 imports/
 exports/
 
-# --- Fonts with an unconfirmed licence (DG Faseh): kept locally only ---
+# --- DG Faseh font files: licensed for use, not for redistribution. Kept locally only ---
 web/src/fonts/*.ttf
 web/src/fonts/*.otf
 web/src/fonts/*.woff

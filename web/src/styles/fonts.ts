@@ -1,7 +1,8 @@
 // Copyright (c) 2026 Zainab Alawi. All rights reserved.
 
-// Arabic: DG Faseh («فصيح»), self-hosted from src/fonts/. The files are git-ignored until the
-// licence is confirmed (see src/fonts/README.md); copy them in from private-notes/design/fonts/.
+// Arabic: DG Faseh («فصيح») by Hossam El Deen Ahmed, commercial + personal licence (see
+// src/fonts/README.md). Self-hosted from src/fonts/. Using the font is allowed, redistributing the
+// files is not, so they are git-ignored and never pushed; copy them in from private-notes/design/fonts/.
 // English: Lora via next/font/google (downloaded at build time, served from our own domain).
 import localFont from "next/font/local";
 import { Lora } from "next/font/google";
