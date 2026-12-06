@@ -9,7 +9,7 @@ import sys
 
 BLOCKED = [
     "private-notes/*", "private/*", "notes/*",
-    "CLAUDE.md", "CLAUDE.local.md", ".claude/*", "AGENTS.md", ".cursor/*", "*.local.md",
+    "CLAUDE.md", "CLAUDE.local.md", "HANDOVER.md", ".claude/*", "AGENTS.md", ".cursor/*", "*.local.md",
     ".env", "*/.env", ".env.*", "*/.env.*",
     "*.xlsx", "*.xls", "*.csv", "*.dump", "*.backup", "*.sql.gz", "*.age",
     "web/src/fonts/*.ttf", "web/src/fonts/*.otf", "web/src/fonts/*.woff*",
