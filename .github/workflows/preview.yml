@@ -18,7 +18,8 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # TODO(phase 0): for api/ then web/:
+      # TODO(phase 0): for api/ then web/ (web first runs ./.github/actions/fonts with
+      # required: "true": previews are the real site, so never the stand-in font):
       #   vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
       #   vercel build --token=...
       #   vercel deploy --prebuilt --token=...  -> capture URL

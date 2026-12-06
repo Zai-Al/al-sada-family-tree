@@ -1,0 +1,29 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# Puts the DG Faseh font files in web/src/fonts/ before a web build (scripts/ci_fonts.sh).
+# Real files from secrets when available; the open-licence stand-in otherwise, unless `required`.
+
+name: Fonts
+description: Write DG Faseh from secrets, or the stand-in font when allowed
+
+inputs:
+  regular:
+    description: secrets.FASEH_REGULAR_WOFF2_B64
+    default: ""
+  bold:
+    description: secrets.FASEH_BOLD_WOFF2_B64
+    default: ""
+  required:
+    description: "true = fail without the real font (production)"
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Write font files
+      shell: bash
+      env:
+        FASEH_REGULAR_WOFF2_B64: ${{ inputs.regular }}
+        FASEH_BOLD_WOFF2_B64: ${{ inputs.bold }}
+        FONTS_REQUIRED: ${{ inputs.required }}
+      run: ./scripts/ci_fonts.sh

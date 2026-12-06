@@ -69,6 +69,12 @@ jobs:
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_WEB }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fonts (the real DG Faseh is required in production)
+        uses: ./.github/actions/fonts
+        with:
+          regular: ${{ secrets.FASEH_REGULAR_WOFF2_B64 }}
+          bold: ${{ secrets.FASEH_BOLD_WOFF2_B64 }}
+          required: "true"
       - run: npm i -g vercel
       - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
       - run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}

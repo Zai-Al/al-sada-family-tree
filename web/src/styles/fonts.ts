@@ -9,8 +9,8 @@ import { Lora } from "next/font/google";
 
 export const faseh = localFont({
   src: [
-    { path: "../fonts/Faseh_Regular.ttf", weight: "400", style: "normal" },
-    { path: "../fonts/Faseh_Bold.ttf", weight: "700", style: "normal" },
+    { path: "../fonts/Faseh_Regular.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/Faseh_Bold.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-faseh",
   display: "swap",

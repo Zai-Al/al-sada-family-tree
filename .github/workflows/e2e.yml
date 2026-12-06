@@ -34,6 +34,11 @@ jobs:
           node-version-file: web/.nvmrc
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
+      - name: Fonts (DG Faseh from secrets, stand-in otherwise)
+        uses: ./.github/actions/fonts
+        with:
+          regular: ${{ secrets.FASEH_REGULAR_WOFF2_B64 }}
+          bold: ${{ secrets.FASEH_BOLD_WOFF2_B64 }}
       - name: Build and start the web app
         working-directory: web
         env:

@@ -19,7 +19,7 @@ src/
 ├─ i18n/                    next-intl routing (ar default, en)
 ├─ lib/                     api-client (generated), auth (Supabase sign-in only), env
 ├─ styles/                  globals.css (CSS tokens, light + dark), tokens.ts (same palette for JS), fonts.ts
-└─ fonts/                   DG Faseh files, git-ignored (licence unconfirmed)
+└─ fonts/                   DG Faseh WOFF2 files, git-ignored (use allowed, redistribution not; see its README)
 e2e/                  Playwright (Chromium + WebKit)
 ```
 

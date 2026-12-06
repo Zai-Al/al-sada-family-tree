@@ -94,7 +94,7 @@ flowchart LR
 web/         Next.js site: public pages (/ar, /en), English-only admin portal (/admin)
 api/         FastAPI service: routers → services → repositories, ORM models + Alembic migrations, Pydantic schemas, core
 supabase/    local Supabase stack config, pgTAP tests, generated fake seed
-scripts/     fake seed generator, seed and private-file checks, API client generator
+scripts/     fake seed generator, seed and private-file checks, API client generator, CI font setup
 docs/        architecture, API, data model, decision records
 .github/     CI and deploy workflows, Dependabot, PR template
 ```
@@ -147,3 +147,4 @@ The family content is not licensed for any reuse, including AI training. See [CO
 
 - **Arabic font: DG Faseh («فصيح»)** by [Hossam El Deen Ahmed](https://harflibrary.com/designers/hossam-el-deen-ahmed), used under its commercial and personal use licence ([Harf Library](https://harflibrary.com/fonts/Faseh)). The font files are not included in this repository.
 - **English font: Lora** by Cyreal, [SIL Open Font License](https://openfontlicense.org).
+- **CI stand-in font: Noto Naskh Arabic** by Google, [SIL Open Font License](https://openfontlicense.org) (`web/ci/fonts/`). Used only when CI has no access to the DG Faseh files; never on the live site.

@@ -38,7 +38,10 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
-      # TODO(phase 0): fonts. DG Faseh is git-ignored until its licence is confirmed, so the build
-      # needs the files from a private source or a fallback font. See web/src/fonts/README.md.
+      - name: Fonts (DG Faseh from secrets, stand-in otherwise)
+        uses: ./.github/actions/fonts
+        with:
+          regular: ${{ secrets.FASEH_REGULAR_WOFF2_B64 }}
+          bold: ${{ secrets.FASEH_BOLD_WOFF2_B64 }}
       - run: pnpm build
       # TODO(phase 0): start the API, run `pnpm api-client`, then `git diff --exit-code src/lib/api-client`.

@@ -11,5 +11,24 @@
   - Listed by Harf Library as a headings font: check body-text readability in step 0.7.
 - **English: Lora** by Cyreal, SIL Open Font License, loaded with `next/font/google`. Nothing to copy.
 
-`src/styles/fonts.ts` loads DG Faseh with `next/font/local`. CI has no copy of the files: how the CI and
-production builds get them is decided in step 0.8.
+`src/styles/fonts.ts` loads `Faseh_Regular.woff2` and `Faseh_Bold.woff2` from this folder with `next/font/local`.
+
+## In CI
+
+CI writes the two files here before each build with `scripts/ci_fonts.sh` (the `.github/actions/fonts` step):
+
+- **Secrets available** (pushes, PRs from this repo, the deploy): decoded from the GitHub secrets
+  `FASEH_REGULAR_WOFF2_B64` and `FASEH_BOLD_WOFF2_B64`.
+- **No secrets** (Dependabot PRs, forks): the open-licence stand-in from `web/ci/fonts/` is copied under the
+  same names, so checks still build. A warning says so in the run.
+- **Production deploy and previews:** `required: "true"`, so a missing secret fails the run. The stand-in
+  never reaches the live site.
+
+To set or rotate the secrets (base64 of each WOFF2 file, about 41–45 KB, under GitHub's 48 KB limit):
+
+```sh
+base64 < private-notes/design/fonts/Faseh_Regular.woff2 | gh secret set FASEH_REGULAR_WOFF2_B64
+base64 < private-notes/design/fonts/Faseh_Bold.woff2 | gh secret set FASEH_BOLD_WOFF2_B64
+```
+
+Locally, the script keeps real files that are already here and never overwrites them with the stand-in.
