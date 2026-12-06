@@ -45,7 +45,7 @@ services, component variants on the web. See [ADR 0003](decisions/0003-code-stru
 ## Performance
 
 - Async end to end in the API; independent calls in parallel; CPU-heavy work in a thread.
-- API and database in the same region.
+- API and database in the same region: Mumbai (Supabase `ap-south-1`, Vercel `bom1`, pinned in both `vercel.json` files). Neither host has a Gulf region; Mumbai is the closest both offer.
 - Caching in three layers: Next.js cache with on-demand revalidation, CDN headers on public API reads,
   precomputed tree per branch.
 - Heavy browser libraries load only on the pages that use them; tree layout in a Web Worker.

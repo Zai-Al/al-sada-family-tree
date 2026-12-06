@@ -14,8 +14,9 @@ permissions: {}
 
 jobs:
   run:
-    # Skipped until hosting exists (step 0.10 sets the API_URL repository variable).
-    if: vars.API_URL != ''
+    # Skipped until the job endpoints exist (Phase 6): then add the JOBS_SECRET secret and set the
+    # JOBS_ENABLED repository variable to true.
+    if: vars.API_URL != '' && vars.JOBS_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Retry failed translations
