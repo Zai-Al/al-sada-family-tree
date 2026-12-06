@@ -14,8 +14,8 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: supabase/setup-cli@v1 # TODO: pin to a commit SHA
-    - uses: astral-sh/setup-uv@v6 # TODO: pin to a commit SHA
+    - uses: supabase/setup-cli@v3 # TODO: pin to a commit SHA
+    - uses: astral-sh/setup-uv@v7 # TODO: pin to a commit SHA
       with:
         enable-cache: true
     - name: Start Supabase

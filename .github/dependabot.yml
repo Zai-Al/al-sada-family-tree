@@ -1,7 +1,8 @@
 # Copyright (c) 2026 Zainab Alawi. All rights reserved.
 #
 # Weekly dependency update PRs into `development` (never straight to `main`).
-# Minor and patch updates come grouped, one PR per ecosystem. Major upgrades are done by hand.
+# Updates come grouped, one PR per ecosystem. npm and uv: minor/patch only (majors by hand).
+# GitHub Actions: all updates, majors included.
 
 version: 2
 updates:
@@ -30,7 +31,12 @@ updates:
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
-    directory: /
+    # "/" only covers .github/workflows; the shared steps in .github/actions/ need listing too.
+    directories: ["/", "/.github/actions/*"]
     target-branch: development
     schedule:
       interval: weekly
+    # One PR for all action updates (majors too: they are mostly runtime bumps, and CI tests them).
+    groups:
+      actions:
+        patterns: ["*"]
