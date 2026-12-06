@@ -21,6 +21,9 @@ concurrency:
 jobs:
   migrate:
     name: Database migrations
+    # Skipped until hosting exists (step 0.10 sets the API_URL repository variable); api and web
+    # need this job, so they skip too.
+    if: vars.API_URL != ''
     runs-on: ubuntu-latest
     environment: production
     steps:

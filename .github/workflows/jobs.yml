@@ -14,6 +14,8 @@ permissions: {}
 
 jobs:
   run:
+    # Skipped until hosting exists (step 0.10 sets the API_URL repository variable).
+    if: vars.API_URL != ''
     runs-on: ubuntu-latest
     steps:
       - name: Retry failed translations

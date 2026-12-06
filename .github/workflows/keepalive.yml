@@ -15,6 +15,8 @@ permissions: {}
 
 jobs:
   ping:
+    # Skipped until hosting exists (step 0.10 sets the API_URL repository variable).
+    if: vars.API_URL != ''
     runs-on: ubuntu-latest
     steps:
       - name: Ping the API health check
