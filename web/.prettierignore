@@ -2,3 +2,6 @@
 node_modules
 src/lib/api-client/schema.d.ts
 playwright-report
+test-results
+pnpm-lock.yaml
+next-env.d.ts

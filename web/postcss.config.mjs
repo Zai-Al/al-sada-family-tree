@@ -1,3 +1,5 @@
 // Copyright (c) 2026 Zainab Alawi. All rights reserved.
 
-export default { plugins: { "@tailwindcss/postcss": {} } };
+const config = { plugins: { "@tailwindcss/postcss": {} } };
+
+export default config;

@@ -12,7 +12,12 @@ export const palette = {
 
 export const themes = {
   light: { bg: palette.cream, fg: palette.forest, accent: palette.gold, surface: "#FFFFFF" },
-  dark: { bg: palette.night, fg: palette.cream, accent: palette.goldLight, surface: palette.forest },
+  dark: {
+    bg: palette.night,
+    fg: palette.cream,
+    accent: palette.goldLight,
+    surface: palette.forest,
+  },
 } as const;
 
 export type ThemeName = keyof typeof themes;

@@ -17,12 +17,29 @@
   --font-english: var(--font-lora), Georgia, serif;
 }
 
+/* Semantic colours that follow the theme: use bg-bg, text-fg, text-accent, bg-surface in components
+   instead of raw palette names, so light/dark switch without extra classes. Refined in step 0.7. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+}
+
 :root {
   --bg: var(--color-cream);
   --fg: var(--color-forest);
   --accent: var(--color-gold);
   --surface: #ffffff;
-  font-size: 18px; /* elderly-friendly base size */
+  font-size: 18px; /* elderly-friendly base size; everything is sized in rem so it scales */
+}
+
+/* Text size control (A / A+ / A++), set on <html> before first paint by PreferencesScript. */
+:root[data-text-size="lg"] {
+  font-size: 20px;
+}
+:root[data-text-size="xl"] {
+  font-size: 22px;
 }
 
 [data-theme="dark"] {
@@ -32,15 +49,32 @@
   --surface: var(--color-forest);
 }
 
-html[lang="ar"] body { font-family: var(--font-arabic); }
-html[lang="en"] body { font-family: var(--font-english); }
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+}
+html[lang="en"] body {
+  font-family: var(--font-english);
+}
 
-body { background: var(--bg); color: var(--fg); }
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
 
+/* Motion off: the phone's "reduce motion" setting OR the site's "Less motion" switch. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

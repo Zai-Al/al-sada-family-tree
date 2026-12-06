@@ -23,20 +23,27 @@ src/
 e2e/                  Playwright (Chromium + WebKit)
 ```
 
-## First-time setup (Phase 0)
-
-This folder holds the skeleton. Install the packages once:
+## First-time setup
 
 ```bash
-pnpm add next react react-dom next-intl @xyflow/react elkjs gsap lenis \
-  @supabase/supabase-js openapi-fetch next-themes class-variance-authority clsx tailwind-merge \
-  @tanstack/react-query
-pnpm add -D typescript @types/node @types/react @types/react-dom tailwindcss @tailwindcss/postcss \
-  eslint eslint-config-next prettier prettier-plugin-tailwindcss \
-  vitest jsdom @testing-library/react @playwright/test @axe-core/playwright openapi-typescript \
-  babel-plugin-react-compiler
-cp .env.example .env.local      # fill in the local values
+pnpm install                          # exact versions from pnpm-lock.yaml
+cp .env.example .env.local            # fill in the local values (API on :8000)
+pnpm exec playwright install chromium webkit   # once, for end-to-end tests
 ```
+
+Installed in step 0.6: Next.js 16, React 19, next-intl, next-themes, openapi-fetch; dev: TypeScript 6.0,
+Tailwind v4, ESLint 9 + eslint-config-next, Prettier, Vitest + Testing Library + jsdom, Playwright + axe,
+openapi-typescript, React Compiler. Later phases add their own packages when needed (Radix/shadcn and
+class-variance-authority in 0.7, TanStack Query and Supabase JS in Phase 2, React Flow, ELK, GSAP and Lenis in
+Phases 1 and 4).
+
+Version notes (revisit when the tooling catches up):
+
+- **TypeScript 6.0, not 7** and **ESLint 9, not 10**: `eslint-config-next` and `typescript-eslint` support
+  TypeScript below 6.1 and ESLint up to 9.
+- **jsdom 29**: jsdom 30+ needs Node 24.15+.
+- `pnpm-workspace.yaml` blocks install scripts (`allowBuilds`) and records that openapi-typescript is
+  verified with TypeScript 6.
 
 ## Conventions
 
@@ -46,14 +53,26 @@ cp .env.example .env.local      # fill in the local values
 - **Server Components first;** `"use client"` only for interactive parts. `loading.tsx` / `error.tsx` per route.
 - **Speed:** React Compiler on; heavy libraries loaded only where used; `useDeferredValue` for live search;
   animations only on `transform` / `opacity` and off with "Less motion".
+- **Keep pages static.** Public pages are pre-built (`●` in `pnpm build`). Server-side next-intl calls need
+  the locale (`setRequestLocale` / `getTranslations({ locale })`); `loading.tsx` is a client component for that
+  reason. If a page turns `ƒ` (dynamic) in the build output, find out why before merging.
+- **Preferences** (text size, "Less motion") live in localStorage and are applied before first paint by an
+  inline script, so the server never needs them and pages stay cacheable.
+- **Enforced by ESLint:** no physical direction classes (`ml-`, `pr-`, `left-`, `text-right`...), and no
+  `fetch` or API-client import outside `features/*/api.ts`.
 
 ## Run
 
 ```bash
-pnpm dev            # http://localhost:3000 (redirects to /ar)
-pnpm lint && pnpm typecheck && pnpm test
-pnpm e2e
+pnpm dev            # http://localhost:3000 (/ always opens /ar)
+pnpm lint && pnpm format:check && pnpm typecheck && pnpm test
+pnpm build && pnpm start &
+pnpm e2e            # Chromium + WebKit (iPhone), AR + EN, axe in light and dark
+pnpm api-client     # regenerate src/lib/api-client/schema.d.ts (API running on :8000)
 ```
+
+Port 3000 busy (another project running)? Use `pnpm dev --port 3100`, and for end-to-end tests
+`pnpm exec next start --port 3100` with `E2E_BASE_URL=http://localhost:3100 pnpm e2e`.
 
 ## Deploy
 

@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# pnpm settings for the web app.
+
+# Install scripts are blocked unless listed here. Both packages ship prebuilt binaries; their
+# scripts only rebuild from source as a fallback, so they stay off.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+
+peerDependencyRules:
+  allowedVersions:
+    # openapi-typescript (build-time client generator) lists TypeScript 5; verified to generate
+    # correctly with TypeScript 6. Remove when it lists 6.
+    openapi-typescript>typescript: "6"
