@@ -6,6 +6,7 @@
 name: API CI
 
 on:
+  workflow_dispatch: # run by hand (path filters skip a branch's first push)
   push:
     branches: [development, main]
     paths: ["api/**", "supabase/**", ".github/actions/local-db/**", ".github/workflows/api-ci.yml"]

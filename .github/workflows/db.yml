@@ -7,6 +7,7 @@
 name: Database
 
 on:
+  workflow_dispatch: # run by hand (path filters skip a branch's first push)
   pull_request:
     paths:
       - "api/app/models/**"
@@ -19,7 +20,7 @@ on:
       - ".github/workflows/db.yml"
   push:
     branches: [development, main]
-    paths: ["api/app/models/**", "api/migrations/**", "supabase/**"]
+    paths: ["api/app/models/**", "api/migrations/**", "supabase/**", ".github/workflows/db.yml"]
 
 permissions:
   contents: read

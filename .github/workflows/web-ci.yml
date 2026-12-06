@@ -5,6 +5,7 @@
 name: Web CI
 
 on:
+  workflow_dispatch: # run by hand (path filters skip a branch's first push)
   push:
     branches: [development, main]
     paths: ["web/**", "api/app/schemas/**", ".github/workflows/web-ci.yml"]
