@@ -28,7 +28,7 @@ jobs:
     environment: production
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@v6 # TODO: pin to a commit SHA
+      - uses: astral-sh/setup-uv@v7 # TODO: pin to a commit SHA
       - name: Apply Alembic migrations
         working-directory: api
         env:
