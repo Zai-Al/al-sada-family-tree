@@ -7,10 +7,21 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from app.core.logging import logger
+from app.schemas.common import ErrorResponse
+
 
 def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(Exception)
-    async def unhandled(_: Request, exc: Exception) -> JSONResponse:
+    async def unhandled(request: Request, exc: Exception) -> JSONResponse:
         error_id = uuid.uuid4().hex[:12]
-        # TODO(phase 2): log to system_log with error_id, env, version and commit.
-        return JSONResponse(status_code=500, content={"error": "internal_error", "id": error_id})
+        # The stack trace goes to the log only, never to the caller.
+        logger.error(
+            "unhandled error %s on %s %s",
+            error_id,
+            request.method,
+            request.url.path,
+            exc_info=exc,
+        )
+        body = ErrorResponse(error="internal_error", id=error_id)
+        return JSONResponse(status_code=500, content=body.model_dump())
