@@ -19,6 +19,8 @@ jobs:
     environment: production
     steps:
       - uses: supabase/setup-cli@v3 # TODO: pin to a commit SHA
+        with:
+          version: 3.5.0
       # TODO(phase 7):
       #   supabase db dump (schema + data) with SUPABASE_DB_PASSWORD
       #   encrypt with age using BACKUP_AGE_PUBLIC_KEY (never store the private key here)
