@@ -1,0 +1,54 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# Database checks: Alembic migrations apply from zero, models and migrations agree
+# (`alembic check`), migrations can be undone and redone, pgTAP rule tests pass, Supabase lint,
+# and the seed is generated fake data.
+
+name: Database
+
+on:
+  pull_request:
+    paths:
+      - "api/app/models/**"
+      - "api/migrations/**"
+      - "api/alembic.ini"
+      - "supabase/**"
+      - "scripts/check_seed.py"
+      - "scripts/load_seed.py"
+      - ".github/actions/local-db/**"
+      - ".github/workflows/db.yml"
+  push:
+    branches: [development, main]
+    paths: ["api/app/models/**", "api/migrations/**", "supabase/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  db:
+    name: Migrations, rules and seed
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Seed must be generated fake data
+        run: python3 scripts/check_seed.py
+      - uses: ./.github/actions/local-db
+      - name: Models and migrations agree (no forgotten migration)
+        working-directory: api
+        run: uv run alembic check
+      - name: Migrations can be undone and redone
+        working-directory: api
+        run: |
+          uv run alembic downgrade base
+          uv run alembic upgrade head
+          uv run python ../scripts/load_seed.py
+      - name: pgTAP rule tests
+        run: supabase test db
+      - name: Supabase lint
+        run: supabase db lint --level warning

@@ -1,0 +1,36 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# Weekly dependency update PRs into `development` (never straight to `main`).
+# Minor and patch updates come grouped, one PR per ecosystem. Major upgrades are done by hand.
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /web
+    target-branch: development
+    schedule:
+      interval: weekly
+    groups:
+      web:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: uv
+    directory: /api
+    target-branch: development
+    schedule:
+      interval: weekly
+    groups:
+      api:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: development
+    schedule:
+      interval: weekly

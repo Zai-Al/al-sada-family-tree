@@ -1,0 +1,18 @@
+{
+  "site": {
+    "name": "Al Sada Family",
+    "copyright": "\u00a9 2026 Al Sada Family. All rights reserved."
+  },
+  "nav": {
+    "home": "Home",
+    "tree": "Tree",
+    "history": "History",
+    "archive": "Archive",
+    "share": "Share information",
+    "assistant": "Assistant",
+    "contact": "Contact us"
+  },
+  "common": {
+    "placeholder": "Placeholder text"
+  }
+}

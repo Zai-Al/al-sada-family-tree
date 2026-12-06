@@ -1,0 +1,4 @@
+-- GENERATED FAKE DATA
+-- Copyright (c) 2026 Zainab Alawi. All rights reserved.
+-- Placeholder. Regenerate with: python scripts/generate_fake_family.py > supabase/seed.sql
+-- Every name, date and place in this file is fictional. Never put real family data here.

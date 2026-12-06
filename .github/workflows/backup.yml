@@ -1,0 +1,26 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# Weekly encrypted database backup to a PRIVATE backup repo (Supabase Free has no backups).
+# Dumps are never uploaded as artifacts: artifacts in a public repo are downloadable by anyone.
+
+name: Backup
+
+on:
+  schedule:
+    - cron: "30 21 * * 0" # Sunday 21:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: supabase/setup-cli@v1 # TODO: pin to a commit SHA
+      # TODO(phase 7):
+      #   supabase db dump (schema + data) with SUPABASE_DB_PASSWORD
+      #   encrypt with age using BACKUP_AGE_PUBLIC_KEY (never store the private key here)
+      #   push to the private backup repo with BACKUP_DEPLOY_KEY, keep the last 12
+      - run: echo "Backups are set up in Phase 7."

@@ -1,0 +1,88 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# This repo is PUBLIC. Anything personal, private or secret is listed here so it can
+# never be committed by accident. The pre-commit hook (lefthook.yml) double-checks.
+
+# --- Private, local-only (never on GitHub) ---
+private-notes/
+private/
+notes/
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+AGENTS.md
+.cursor/
+*.local.md
+Claude outputs/
+
+# --- Secrets: every .env file except the examples ---
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# --- Real family data, imports, exports, backups (seed.sql is fake and allowed) ---
+*.xlsx
+*.xls
+*.csv
+*.dump
+*.backup
+*.sql.gz
+*.age
+dumps/
+backups/
+imports/
+exports/
+
+# --- Fonts with an unconfirmed licence (DG Faseh): kept locally only ---
+web/src/fonts/*.ttf
+web/src/fonts/*.otf
+web/src/fonts/*.woff
+web/src/fonts/*.woff2
+
+# --- Node / Next.js (web) ---
+node_modules/
+.next/
+out/
+.vercel/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+pnpm-debug.log*
+.pnpm-store/
+.lighthouseci/
+
+# --- Python (api) ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# --- Supabase CLI ---
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+
+# --- OS / editor (shared VS Code recommendations are kept) ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.log

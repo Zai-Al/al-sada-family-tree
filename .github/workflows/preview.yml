@@ -1,0 +1,26 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# Preview deploys of each changed service with the Vercel CLI; the web preview points to the
+# API preview. Both URLs are commented on the PR. Previews are read-only (READ_ONLY_MODE).
+
+name: Preview
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # TODO(phase 0): for api/ then web/:
+      #   vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
+      #   vercel build --token=...
+      #   vercel deploy --prebuilt --token=...  -> capture URL
+      # then comment both URLs on the PR.
+      - run: echo "Preview deploys are set up in Phase 0."

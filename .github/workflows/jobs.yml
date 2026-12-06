@@ -1,0 +1,23 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# Daily scheduled jobs: calls the API's protected /v1/jobs/* routes (translation retries,
+# cache refresh, log cleanup) with the JOBS_SECRET header.
+
+name: Jobs
+
+on:
+  schedule:
+    - cron: "45 2 * * *" # daily 02:45 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Retry failed translations
+        run: |
+          curl --fail --silent --show-error -X POST \
+            -H "X-Jobs-Secret: ${{ secrets.JOBS_SECRET }}" \
+            "${{ vars.API_URL }}/v1/jobs/translations/retry"

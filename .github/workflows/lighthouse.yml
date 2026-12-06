@@ -1,0 +1,23 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# Lighthouse CI on key pages of the web preview (home, tree, person). Fails below the budget
+# (accessibility >= 95).
+
+name: Lighthouse
+
+on:
+  workflow_run:
+    workflows: [Preview]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # TODO(phase 3): treosh/lighthouse-ci-action against the preview URL with a budget file.
+      - run: echo "Lighthouse budgets are added in Phase 3."

@@ -1,0 +1,28 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# Git hooks (install once with `lefthook install`). They stop secrets, private files and
+# unformatted code before they ever reach a commit.
+
+pre-commit:
+  parallel: true
+  commands:
+    block-private-files:
+      run: python3 scripts/block_private_files.py {staged_files}
+    gitleaks:
+      run: gitleaks git --staged --redact --no-banner
+    seed-is-fake:
+      glob: "supabase/seed.sql"
+      run: python3 scripts/check_seed.py
+    web-format:
+      root: "web/"
+      glob: "*.{ts,tsx,js,mjs,json,css,md}"
+      run: pnpm exec prettier --check {staged_files}
+    api-lint:
+      root: "api/"
+      glob: "*.py"
+      run: uv run ruff check {staged_files} && uv run ruff format --check {staged_files}
+
+commit-msg:
+  commands:
+    conventional:
+      run: 'head -1 {1} | grep -Eq "^(feat|fix|refactor|docs|style|test|chore|ci|perf)(\([a-z0-9-]+\))?!?: .{1,72}$" || (echo "Commit title must be: type(scope): what changed (max 72 chars)"; exit 1)'

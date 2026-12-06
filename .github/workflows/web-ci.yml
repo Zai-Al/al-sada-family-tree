@@ -1,0 +1,44 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# Web app checks: lint, format, types, unit tests, build, and the generated API client is current.
+
+name: Web CI
+
+on:
+  push:
+    branches: [development, main]
+    paths: ["web/**", "api/app/schemas/**", ".github/workflows/web-ci.yml"]
+  pull_request:
+    paths: ["web/**", "api/app/schemas/**", ".github/workflows/web-ci.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Lint, test and build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@v4 # TODO: pin to a commit SHA
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: web/.nvmrc
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm typecheck
+      - run: pnpm test
+      # TODO(phase 0): fonts. DG Faseh is git-ignored until its licence is confirmed, so the build
+      # needs the files from a private source or a fallback font. See web/src/fonts/README.md.
+      - run: pnpm build
+      # TODO(phase 0): start the API, run `pnpm api-client`, then `git diff --exit-code src/lib/api-client`.

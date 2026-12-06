@@ -1,0 +1,44 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# API checks: Ruff lint + format, mypy, pytest (unit, then integration on a local Supabase with
+# migrations applied and the fake seed loaded), and OpenAPI breaking-change check.
+
+name: API CI
+
+on:
+  push:
+    branches: [development, main]
+    paths: ["api/**", "supabase/**", ".github/actions/local-db/**", ".github/workflows/api-ci.yml"]
+  pull_request:
+    paths: ["api/**", "supabase/**", ".github/actions/local-db/**", ".github/workflows/api-ci.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: Lint, type-check and test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@v6 # TODO: pin to a commit SHA
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy app
+      - run: uv run pytest -m "not integration"
+      - name: Local database (migrations + fake seed)
+        uses: ./.github/actions/local-db
+      - run: uv run pytest -m integration
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+      # TODO(phase 2): export openapi.json and compare with main using oasdiff (fail on breaking changes).

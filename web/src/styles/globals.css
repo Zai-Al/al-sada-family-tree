@@ -1,0 +1,46 @@
+/* Copyright (c) 2026 Zainab Alawi. All rights reserved. */
+
+@import "tailwindcss";
+
+/* Dark mode follows data-theme (set by next-themes), so `dark:` utilities work too. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Design tokens from the Figma style guide. Light is the default; dark = deeper green. */
+@theme {
+  --color-forest: #183f2f;
+  --color-gold: #b58a2e;
+  --color-gold-light: #d8b25a;
+  --color-cream: #f6f0de;
+  --color-night: #0f2a1f;
+
+  --font-arabic: var(--font-faseh), "Amiri", serif;
+  --font-english: var(--font-lora), Georgia, serif;
+}
+
+:root {
+  --bg: var(--color-cream);
+  --fg: var(--color-forest);
+  --accent: var(--color-gold);
+  --surface: #ffffff;
+  font-size: 18px; /* elderly-friendly base size */
+}
+
+[data-theme="dark"] {
+  --bg: var(--color-night);
+  --fg: var(--color-cream);
+  --accent: var(--color-gold-light);
+  --surface: var(--color-forest);
+}
+
+html[lang="ar"] body { font-family: var(--font-arabic); }
+html[lang="en"] body { font-family: var(--font-english); }
+
+body { background: var(--bg); color: var(--fg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

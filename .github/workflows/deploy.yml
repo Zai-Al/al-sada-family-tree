@@ -1,0 +1,77 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# Production deploy on push to main, in order: Alembic database migrations (needs your approval
+# in the "production" environment) -> API deploy + health check -> web deploy + smoke test.
+# Vercel's own Git deploys are off, so this is the only way code reaches production.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    name: Database migrations
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@v6 # TODO: pin to a commit SHA
+      - name: Apply Alembic migrations
+        working-directory: api
+        env:
+          # Direct or session-pooler URL (port 5432); schema changes can't use the transaction pooler.
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+          APP_ENV: production
+        run: |
+          uv sync --locked
+          uv run alembic upgrade head
+
+  api:
+    name: Deploy API
+    needs: migrate
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: api
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_API }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: npm i -g vercel
+      - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Health check
+        run: curl --fail --silent --show-error --retry 5 --retry-delay 10 "${{ vars.API_URL }}/v1/health"
+
+  web:
+    name: Deploy web
+    needs: api
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: web
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_WEB }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: npm i -g vercel
+      - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Smoke test
+        run: curl --fail --silent --show-error --retry 5 --retry-delay 10 "${{ vars.SITE_URL }}/ar" > /dev/null

@@ -1,0 +1,32 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# PR titles must follow Conventional Commits (feat, fix, refactor, docs, style, test, chore,
+# ci, perf), because the type decides the version bump.
+
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5 # TODO: pin to a commit SHA
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            refactor
+            docs
+            style
+            test
+            chore
+            ci
+            perf

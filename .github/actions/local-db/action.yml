@@ -1,0 +1,40 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# Shared steps for every workflow that needs a database: start local Supabase (Docker),
+# apply the Alembic migrations from zero, load the generated fake seed. Fake data only.
+
+name: Local database
+description: Start local Supabase, run Alembic migrations, load the fake seed
+
+inputs:
+  seed:
+    description: Load supabase/seed.sql after migrating
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - uses: supabase/setup-cli@v1 # TODO: pin to a commit SHA
+    - uses: astral-sh/setup-uv@v6 # TODO: pin to a commit SHA
+      with:
+        enable-cache: true
+    - name: Start Supabase
+      shell: bash
+      run: supabase start
+    - name: Install API dependencies
+      shell: bash
+      working-directory: api
+      run: uv sync --locked
+    - name: Apply migrations from zero
+      shell: bash
+      working-directory: api
+      env:
+        DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+      run: uv run alembic upgrade head
+    - name: Load fake seed
+      if: inputs.seed == 'true'
+      shell: bash
+      working-directory: api
+      env:
+        DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+      run: uv run python ../scripts/load_seed.py

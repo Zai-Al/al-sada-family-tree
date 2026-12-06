@@ -1,0 +1,29 @@
+# Copyright (c) 2026 Zainab Alawi. All rights reserved.
+#
+# GitHub CodeQL code scanning for TypeScript and Python.
+
+name: CodeQL
+
+on:
+  push:
+    branches: [development, main]
+  pull_request:
+  schedule:
+    - cron: "41 3 * * 3" # Wednesdays 03:41 UTC
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        language: [javascript-typescript, python]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: github/codeql-action/init@v3 # TODO: pin to a commit SHA
+        with:
+          languages: ${{ matrix.language }}
+      - uses: github/codeql-action/analyze@v3 # TODO: pin to a commit SHA
