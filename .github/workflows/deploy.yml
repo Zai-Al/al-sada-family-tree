@@ -52,6 +52,9 @@ jobs:
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_API }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # `vercel build` runs here, not on Vercel, so it needs uv (it installs Python from
+      # .python-version and the packages from uv.lock).
+      - uses: astral-sh/setup-uv@v7 # TODO: pin to a commit SHA
       - run: npm i -g vercel
       - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
       - run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
@@ -78,6 +81,13 @@ jobs:
           regular: ${{ secrets.FASEH_REGULAR_WOFF2_B64 }}
           bold: ${{ secrets.FASEH_BOLD_WOFF2_B64 }}
           required: "true"
+      # `vercel build` runs here and installs with pnpm, so set up the same pnpm and Node as CI.
+      - uses: pnpm/action-setup@v4 # TODO: pin to a commit SHA
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: web/.nvmrc
       - run: npm i -g vercel
       - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
       - run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
