@@ -50,6 +50,7 @@ jobs:
         working-directory: web
         env:
           NEXT_PUBLIC_API_URL: http://localhost:8000
+          UI_PREVIEW: "1" # include the /dev/ui component page so its accessibility is tested
         run: |
           pnpm install --frozen-lockfile
           pnpm exec playwright install --with-deps chromium webkit

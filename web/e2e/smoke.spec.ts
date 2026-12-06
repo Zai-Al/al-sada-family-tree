@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Zainab Alawi. All rights reserved.
 
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { scanAccessibility } from "./helpers";
 
 // Runs against the built app with the API and local database (fake seed only).
 
@@ -47,8 +47,7 @@ for (const locale of ["ar", "en"]) {
       await page.emulateMedia({ colorScheme });
       await page.goto(`/${locale}`);
       await expect(page.locator("html")).toHaveAttribute("data-theme", colorScheme);
-      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
-      expect(results.violations).toEqual([]);
+      expect(await scanAccessibility(page)).toEqual([]);
     });
   }
 }

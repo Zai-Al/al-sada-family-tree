@@ -48,8 +48,15 @@ Version notes (revisit when the tooling catches up):
 ## Conventions
 
 - **Data:** page → `features/<area>/api.ts` → `lib/api-client`. Never `fetch` in a component.
-- **UI:** one component per kind with variants (`<Button variant="primary" size="lg">`), styled only with
-  brand tokens. No hard-coded colours, no left/right classes (use `ms-`, `pe-`, `start-`).
+- **UI:** build from `@/components/ui` (Button, IconButton, Chip, Badge, Card, Field + Input/Select/Textarea,
+  Checkbox, Switch, Dialog, Tooltip, Spinner): one component per kind with variants
+  (`<Button variant="secondary">`). Colours only through the semantic tokens (`bg-card`, `text-fg-muted`,
+  `bg-primary`...), never hex; no left/right classes (use `ms-`, `pe-`, `start-`). Icons: `lucide-react`.
+- **Sizes match Figma:** the spacing step is 4px at the default text size, so `h-14` = 56px, `px-7` = 28px,
+  `min-h-12` = 48px, and everything scales with the A / A+ / A++ control. Type: `text-display`, `text-h1`…
+  `text-h3`, `text-body`, `text-label`, `text-small`.
+- **Component preview:** `/ar/dev/ui` and `/en/dev/ui` in `pnpm dev` show every component in both themes.
+  Hidden in production builds unless `UI_PREVIEW=1` (E2E sets it to run axe on the page).
 - **Server Components first;** `"use client"` only for interactive parts. `loading.tsx` / `error.tsx` per route.
 - **Speed:** React Compiler on; heavy libraries loaded only where used; `useDeferredValue` for live search;
   animations only on `transform` / `opacity` and off with "Less motion".
