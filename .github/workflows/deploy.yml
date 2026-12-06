@@ -86,7 +86,7 @@ jobs:
           bold: ${{ secrets.FASEH_BOLD_WOFF2_B64 }}
           required: "true"
       # `vercel build` runs here and installs with pnpm, so set up the same pnpm and Node as CI.
-      - uses: pnpm/action-setup@v4 # TODO: pin to a commit SHA
+      - uses: pnpm/action-setup@v6 # TODO: pin to a commit SHA
         with:
           package_json_file: web/package.json
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
