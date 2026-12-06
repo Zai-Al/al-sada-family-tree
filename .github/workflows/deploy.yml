@@ -52,8 +52,12 @@ jobs:
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_API }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # `vercel build` runs here, not on Vercel, so it needs uv (it installs Python from
-      # .python-version and the packages from uv.lock).
+      # `vercel build` runs here, not on Vercel. It needs uv, and it only uses a Python that is
+      # already installed: without 3.13 on the runner it silently falls back to the runner's
+      # newest Python and the compiled packages don't match the version we pin.
+      - uses: actions/setup-python@v6 # TODO: pin to a commit SHA
+        with:
+          python-version-file: api/.python-version
       - uses: astral-sh/setup-uv@v7 # TODO: pin to a commit SHA
       - run: npm i -g vercel
       - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
