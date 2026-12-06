@@ -19,7 +19,7 @@ from alembic_utils.pg_view import PGView
 from alembic_utils.replaceable_entity import register_entities
 from sqlalchemy import create_engine, pool
 
-from app.core.config import get_settings
+from app.core.config import DatabaseSettings
 from app.core.db import to_sqlalchemy_url
 from app.models import Base
 from app.models.db_objects import ENTITIES
@@ -46,8 +46,8 @@ def include_name(name: str | None, type_: str, _parent_names: object) -> bool:
 
 
 def _url() -> str:
-    settings = get_settings()
-    return to_sqlalchemy_url(settings.migration_database_url or settings.database_url)
+    # DatabaseSettings, not Settings: CI and the deploy run migrations with database URLs only.
+    return to_sqlalchemy_url(DatabaseSettings().migration_url)
 
 
 def run_migrations_offline() -> None:

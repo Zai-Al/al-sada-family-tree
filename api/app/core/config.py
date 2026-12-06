@@ -40,9 +40,25 @@ def _default_env() -> AppEnv:
     return _VERCEL_ENVS.get(os.environ.get("VERCEL_ENV", ""), "local")
 
 
-class Settings(BaseSettings):
+class DatabaseSettings(BaseSettings):
+    """Only what Alembic needs, so migrations run without the app's other required settings."""
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", populate_by_name=True)
 
+    database_url: str = Field("", alias="DATABASE_URL")
+    # Direct or session-pooler URL for Alembic (DDL can't run over the transaction pooler).
+    # Empty = use DATABASE_URL (fine locally).
+    migration_database_url: str = Field("", alias="MIGRATION_DATABASE_URL")
+
+    @property
+    def migration_url(self) -> str:
+        url = self.migration_database_url or self.database_url
+        if not url:
+            raise ValueError("Set MIGRATION_DATABASE_URL or DATABASE_URL to run migrations.")
+        return url
+
+
+class Settings(DatabaseSettings):
     # --- Runtime ---
     app_env: AppEnv = Field(default_factory=_default_env, alias="APP_ENV")
     app_version: str = Field(default_factory=_read_version)
@@ -52,9 +68,6 @@ class Settings(BaseSettings):
 
     # --- Database (required) ---
     database_url: str = Field(alias="DATABASE_URL", min_length=1)
-    # Direct or session-pooler URL for Alembic (DDL can't run over the transaction pooler).
-    # Empty = use DATABASE_URL (fine locally).
-    migration_database_url: str = Field("", alias="MIGRATION_DATABASE_URL")
     db_pool_size: int = Field(2, alias="DB_POOL_SIZE", ge=1, le=10)
 
     # --- Supabase Auth (required) ---
