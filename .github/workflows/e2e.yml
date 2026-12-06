@@ -26,8 +26,13 @@ jobs:
         working-directory: api
         env:
           DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          SUPABASE_URL: http://127.0.0.1:54321
           CORS_ORIGINS: http://localhost:3000
-        run: uv run fastapi run app/main.py --port 8000 &
+        run: uv run fastapi run app/main.py --port 8000 > ../api.log 2>&1 &
+      - name: Wait for the API (fail here, with its log, if it didn't start)
+        run: |
+          curl --fail --silent --retry 15 --retry-delay 2 --retry-all-errors http://localhost:8000/v1/health \
+            || { cat api.log; exit 1; }
       - uses: pnpm/action-setup@v4 # TODO: pin to a commit SHA
         with:
           package_json_file: web/package.json # pnpm version from packageManager
