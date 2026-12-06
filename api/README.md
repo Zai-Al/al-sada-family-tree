@@ -58,9 +58,14 @@ make migrate                                   # apply locally
 make migrate-down                              # undo the last one if needed
 ```
 
-- Postgres-only objects (RLS policies, triggers, functions, views, extensions) are declared with
+- Postgres-only objects (RLS policies, triggers, functions, views) are declared with
   `alembic_utils` in `app/models/db_objects.py`; Alembic generates migrations for them too.
-- Only the `public` schema is managed; Supabase's `auth`, `storage` and other schemas are never touched.
+  Extensions and grants are written by hand in a migration (`op.execute`).
+- **A new table takes two migrations:** first the table (`make migration` + `make migrate`), then its
+  policies and triggers. alembic_utils test-runs them against the database, so the table must exist.
+- Only the `public` schema is managed; Supabase's `auth`, `storage`, `vault` and other schemas are never
+  compared or touched (`include_schemas=False` + `register_entities(schemas=["public"], entity_types=...)`
+  in `migrations/env.py`). Remove those limits and Alembic will try to drop Supabase's own functions.
 - Migrations never run at app start. Production gets them from `deploy.yml` after your approval.
 - CI runs `alembic check` (fails if a model changed without a migration) and undoes/redoes every migration.
 - Never put seed or family data in a migration.

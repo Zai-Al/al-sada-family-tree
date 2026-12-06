@@ -14,4 +14,6 @@ The owner wants to change a model and have the database follow through a migrati
 - The Supabase CLI still runs the local stack, the pgTAP tests and the fake seed.
 
 ## Consequences
+A new table takes two migrations (table first, then its policies and triggers), because alembic_utils test-runs those against the database. Extensions and grants are written by hand. alembic_utils must be limited to the `public` schema (`include_schemas=False`, `register_entities(schemas=..., entity_types=...)`); without that it proposes dropping Supabase's own functions and triggers.
+
 One place to change the schema. Postgres still enforces the family rules. alembic_utils is stable but releases are infrequent; if it ever blocks us, those objects can be written by hand inside migrations with `op.execute`.

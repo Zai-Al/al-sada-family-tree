@@ -14,7 +14,10 @@
   "[markdown]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
-    "editor.codeActionsOnSave": { "source.organizeImports": "explicit", "source.fixAll": "explicit" }
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit",
+      "source.fixAll": "explicit"
+    }
   },
 
   "eslint.workingDirectories": ["web"],
@@ -33,12 +36,29 @@
   "i18n-ally.keystyle": "nested",
   "i18n-ally.sourceLanguage": "ar",
 
-  "cSpell.words": ["Sada", "Faseh", "Lenis", "pgvector", "supabase", "fastapi", "psycopg", "Basra", "Abadan", "alembic", "sqlalchemy", "pgtap"],
+  "cSpell.words": [
+    "Sada",
+    "Faseh",
+    "Lenis",
+    "pgvector",
+    "supabase",
+    "fastapi",
+    "psycopg",
+    "Basra",
+    "Abadan",
+    "alembic",
+    "sqlalchemy",
+    "pgtap"
+  ],
 
   "search.exclude": {
     "**/node_modules": true,
     "**/.next": true,
     "**/.venv": true,
     "private-notes/backups": true
-  }
+  },
+  "json.schemaDownload.trustedDomains": {
+    "https://supabase.com/schemas/": true
+  },
+  "python.terminal.useEnvFile": true
 }

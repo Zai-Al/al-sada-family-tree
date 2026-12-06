@@ -4,7 +4,11 @@ The Supabase CLI runs the **local** Postgres, Auth, Storage and Studio in Docker
 and holds the generated fake seed. **Schema changes are not made here:** they are Alembic migrations
 generated from the SQLAlchemy models in `api/app/models/` (see `api/README.md`).
 
-- `config.toml` is created by `supabase init` in step 0.5 (run it from the repo root; keep the existing folders).
+- `config.jsonc`: local stack settings. Changed from the defaults: seed off (loaded after Alembic), sign-ups off
+  (admins only), passwords ≥ 12 characters with letters and digits, authenticator codes (TOTP) on, Realtime and
+  Edge Functions off. Production settings are made in the Supabase dashboard (step 0.10).
+- The local stack binds to all network interfaces with well-known keys and an open Studio: run it on trusted
+  networks only, and `supabase stop` when done.
 - `tests/`: pgTAP tests (`supabase test db`) that prove the data rules, whatever wrote the schema.
 - `seed.sql`: **generated fake data only** (`make seed`). It must start with `-- GENERATED FAKE DATA`;
   CI fails otherwise. Real family data never enters this repo. Loaded after migrations by `make seed-load`.
